@@ -1,0 +1,107 @@
+/* Direct Trade — Products page: playing-card fan with two decks (v330) */
+html body .pf{position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;overflow:hidden;isolation:isolate;color:#dbe6ef;font-family:Arial,Helvetica,sans-serif;
+ height:calc(100svh - var(--dt-head-height,219px) - var(--dt-footer-h,48px));min-height:360px;--h:597px;--side:max(40px,calc((100% - 1250px)/2));
+ background:radial-gradient(ellipse at 70% 60%,#0e3c58 0%,transparent 60%),radial-gradient(ellipse at 10% 0%,#0c3048 0%,transparent 55%),#071d32}
+.pf>.intro-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.pf>:not(.intro-canvas){z-index:1}
+.pf-top{position:absolute;left:var(--side);right:var(--side);top:calc(var(--h)*.045);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:5}
+.pf-eye{margin:0 0 4px;font-size:11px;letter-spacing:.22em;font-weight:700;color:#75bfe4}
+.pf-title{margin:0;font-size:clamp(20px,calc(var(--h)*.05),30px);line-height:1.2;color:#fff;font-weight:700;letter-spacing:-.4px}
+.pf-right{display:flex;align-items:center;gap:14px}
+.pf-decks{display:flex;gap:6px;padding:4px;border-radius:999px;background:#0c2340cc;border:1px solid #5d9bb544}
+.pf-decks button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font:700 12.5px Arial,sans-serif;color:#bfd3e3;display:inline-flex;gap:7px;align-items:center;transition:background .25s,color .25s;white-space:nowrap}
+.pf-decks button i{font-style:normal;font-size:11px;opacity:.7}.pf-decks button:hover{color:#fff}.pf-decks button.on{background:#39c6ee;color:#062033}
+.pf-decks button:focus-visible,.pf-btn:focus-visible,.pf-card:focus-visible,.pf-go:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.pf-count{font:700 13px Arial,sans-serif;color:#9fb3c4;letter-spacing:.08em;min-width:56px;text-align:right}.pf-count b{color:#fff;font-size:16px}
+.pf-btn{width:34px;height:34px;border-radius:50%;border:1px solid #5d9bb566;background:#0c2340;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;padding:0}.pf-btn:hover{background:#1478bc}
+.pf-prog{position:absolute;left:0;bottom:0;height:1px;background:#39c6ee;opacity:.4;z-index:6;width:0}
+.pf-fan{position:absolute;left:4%;bottom:calc(var(--h)*-.02);width:50%;height:88%}
+.pf-card{position:absolute;display:block;width:calc(var(--h)*.36);height:calc(var(--h)*.5);left:50%;bottom:0;margin-left:calc(var(--h)*-.18);transform-origin:50% 140%;border-radius:14px;overflow:hidden;background:#0c2740;border:1px solid #ffffff26;box-shadow:0 18px 40px #0009;text-decoration:none;color:#fff;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .5s,filter .6s,box-shadow .4s;cursor:pointer;transform:translateY(120%)}
+.pf-card img{display:block;width:100%;height:74%;object-fit:cover}
+.pf-cb{display:block;padding:9px 11px}.pf-cb b{display:block;font-size:13px;line-height:1.25}
+.pf-desc,.pf-tags,.pf-more{display:none}
+.pf-n{position:absolute;top:8px;left:8px;background:#071d32cc;border:1px solid #ffffff33;border-radius:999px;padding:2px 8px;font:700 11px Arial,sans-serif;color:#bfe3ff}
+.pf-card.on{box-shadow:0 26px 60px #000b,0 0 0 2px #39c6ee}
+.pf-card[hidden]{display:none}
+.pf-detail{position:absolute;right:var(--side);top:calc(var(--h)*.2);width:40%;height:calc(var(--h)*.72);display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:16px;overflow:hidden;background:#0c2740;border:1px solid #39c6ee55;box-shadow:0 26px 60px #0009}
+.pf-detail img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-db{padding:calc(var(--h)*.024) 20px;display:flex;flex-direction:column;gap:calc(var(--h)*.014)}
+.pf-detail h3{margin:0;font-size:clamp(18px,calc(var(--h)*.036),24px);color:#fff}.pf-detail .pf-d{margin:0;font-size:14px;line-height:1.5;color:#b9cadb}
+.pf-chips{display:flex;flex-wrap:wrap;gap:5px}.pf-chips span,.pf-tags span{font-size:11px;padding:3px 9px;border-radius:999px;background:#12344f;border:1px solid #2c5578;color:#cfe3f3}
+.pf-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#39c6ee;color:#062033;border-radius:6px;padding:9px 14px;font:700 13px Arial,sans-serif;text-decoration:none}.pf-go:hover{background:#7fdcf6}
+.pf-swap{animation:pf-swap .6s cubic-bezier(.2,.75,.2,1)}@keyframes pf-swap{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:1024px) and (min-width:701px){.pf-title{font-size:20px}.pf-decks button{padding:6px 10px;font-size:11.5px}.pf-detail{width:44%}.pf-fan{width:48%}}
+@media(prefers-reduced-motion:reduce){.pf-card{transition:none}.pf-swap{animation:none}}
+/* phone: swipeable cards, normal page scrolling */
+@media(max-width:700px){
+ html body .pf{height:auto;min-height:0;padding:18px 0 22px;overflow:visible}
+ .pf-top{position:static;flex-direction:column;align-items:stretch;gap:12px;padding:0 16px;margin:0 0 14px}
+ .pf-title{font-size:20px}.pf-right{justify-content:stretch}.pf-decks{flex:1}.pf-decks button{flex:1;justify-content:center}
+ .pf-count,.pf-btn,.pf-detail,.pf-prog{display:none}
+ .pf-fan{position:static;width:auto;height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;scrollbar-width:none}.pf-fan::-webkit-scrollbar{display:none}
+ .pf-card{position:relative;flex:0 0 80%;width:auto;height:auto;left:auto;bottom:auto;margin:0;transform:none!important;filter:none!important;scroll-snap-align:center}
+ .pf-card img{height:170px}.pf-cb{padding:12px 14px;display:flex;flex-direction:column;gap:8px}.pf-cb b{font-size:16px}
+ .pf-desc{display:block;font-size:13px;line-height:1.5;color:#b9cadb}.pf-tags{display:flex;flex-wrap:wrap;gap:5px}.pf-more{display:inline-flex;align-self:flex-start;background:#39c6ee;color:#062033;border-radius:6px;padding:8px 12px;font:700 13px Arial,sans-serif}
+}
+
+/* homepage: fill the space between the hero and the footer */
+@media(min-width:701px){body.home main{display:flex!important;flex-direction:column;height:calc(100svh - var(--dt-footer-h,48px));min-height:0!important}body.home main>.hero{flex:none}body.home main>.pf{flex:1 1 auto;height:auto!important;min-height:0}}
+
+/* v463: Products only (.pf--card) - same card logic as Technologies (v459): the image fills the whole card; counter, title and button
+   sit on its lower edge over a dark gradient, title left and button right. Description and chips are not shown in the card (kept in the markup). */
+@media(min-width:701px){
+.pf--card .pf-detail{grid-template-rows:minmax(0,1fr)}
+.pf--card .pf-db{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(180deg,transparent 0,#071d32b3 40%,#071d32f0 100%);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:3px;align-items:end;padding-top:52px}
+.pf--card .pf-db>.pf-eye{grid-column:1;grid-row:1;color:#e6f3fb;text-shadow:0 1px 4px #000c}
+.pf--card .pf-db>h3{grid-column:1;grid-row:2;text-shadow:0 2px 8px #000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf--card .pf-db>.pf-go{grid-column:2;grid-row:1/3;align-self:end;white-space:nowrap}
+.pf--card .pf-db>.pf-d,.pf--card .pf-db>.pf-chips{display:none}
+}
+
+/* v469: Products only (.pf--card) - Products / Business Activities switch: labelled-free segmented control with a sliding highlight, orange outer border, no icons or counts */
+.pf--card .pf-decks{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;border-radius:11px;background:#08192b;border:1px solid #ff8a1f}
+.pf--card .pf-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:8px;background:linear-gradient(180deg,#4ad3f6,#2aa9d3);box-shadow:0 3px 12px #39c6ee55;transition:transform .35s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.pf--card .pf-decks[data-i="1"] .pf-thumb{transform:translateX(100%)}
+.pf--card .pf-decks button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:8px;background:none;font:700 13px Arial,sans-serif;color:#e6f3fb;white-space:nowrap;transition:color .25s}
+.pf--card .pf-decks button.on{background:none;color:#062033}
+.pf--card .pf-decks button:not(.on):hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.pf--card .pf-thumb,.pf--card .pf-decks button{transition:none}}
+@media(max-width:700px){.pf--card .pf-decks{display:grid;width:100%}.pf--card .pf-decks button{padding:9px 6px;font-size:12.5px;white-space:normal;text-align:center;line-height:1.2}}
+
+/* v472: Loading & Unloading only (.pf.lu) - same switch as the Products page, three equal columns: orange outer border, sliding highlight, no icons or counts */
+.pf.lu .pf-decks{position:relative;display:inline-grid;grid-template-columns:repeat(3,1fr);gap:0;padding:3px;border-radius:11px;background:#08192b;border:1px solid #ff8a1f}
+.pf.lu .pf-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:8px;background:linear-gradient(180deg,#4ad3f6,#2aa9d3);box-shadow:0 3px 12px #39c6ee55;transition:transform .35s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.pf.lu .pf-decks[data-i="1"] .pf-thumb{transform:translateX(100%)}
+.pf.lu .pf-decks[data-i="2"] .pf-thumb{transform:translateX(200%)}
+.pf.lu .pf-decks button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:8px;background:none;font:700 13px Arial,sans-serif;color:#e6f3fb;white-space:nowrap;transition:color .25s}
+.pf.lu .pf-decks button.on{background:none;color:#062033}
+.pf.lu .pf-decks button:not(.on):hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.pf.lu .pf-thumb,.pf.lu .pf-decks button{transition:none}}
+@media(max-width:700px){.pf.lu .pf-decks{display:grid;width:100%}.pf.lu .pf-decks button{padding:9px 6px;font-size:12.5px;white-space:normal;text-align:center;line-height:1.2}}
+
+/* Full-size photos in the Products, Activities, and Loading & Unloading desktop fans. */
+@media (min-width: 701px) {
+  :is(.pf--card, .lu) .pf-card > img {
+    height: 100%;
+  }
+
+  :is(.pf--card, .lu) .pf-card > .pf-cb {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    place-items: end center;
+    min-height: 37%;
+    padding: 22px 12px 12px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, transparent, rgba(5, 20, 34, .96));
+    text-align: center;
+  }
+
+  :is(.pf--card, .lu) .pf-card > .pf-cb > b {
+    display: grid;
+    place-items: center;
+    min-height: 2.5em;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+  }
+}

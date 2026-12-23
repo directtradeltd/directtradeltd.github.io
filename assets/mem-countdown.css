@@ -1,0 +1,18 @@
+/* v452 - Corporate Memberships window: the X is replaced by an ENTER LED button and a 5 s countdown ring,
+   side by side top right. Closing (by itself after the hold, or on a click) is unchanged - see the v437 script. */
+#membership .mem-cd{position:absolute;top:12px;right:14px;display:flex;flex-direction:row;align-items:center;gap:10px;z-index:2}
+#membership .mem-ring{position:relative;width:38px;height:38px;border:0;padding:0;margin:0;background:none;cursor:pointer}
+#membership .mem-ring svg{display:block;width:38px;height:38px;margin:0}
+#membership .mem-ring-p{stroke-dasharray:107;stroke-dashoffset:0}
+#membership.mem-run .mem-ring-p{animation:mem-cd 5s linear forwards}
+@keyframes mem-cd{to{stroke-dashoffset:107}}
+#membership .mem-n{position:absolute;inset:0;display:grid;place-items:center;font:700 14px/1 Arial,sans-serif;color:#fff;transition:color .25s}
+#membership .mem-ring:hover .mem-n{color:#ffd400}
+#membership .mem-enter{position:relative;display:flex;align-items:center;gap:6px;height:16px;padding:0 2px;margin:0;border:0;background:transparent;color:#3dff7d;font:700 8.5px/1 Arial,sans-serif;letter-spacing:.26em;cursor:pointer;text-shadow:0 0 5px rgba(61,255,125,.8);transition:color .25s,text-shadow .25s}
+#membership .mem-enter i{width:6px;height:6px;border-radius:50%;background:#3dff7d;box-shadow:0 0 4px #3dff7d,0 0 9px rgba(61,255,125,.7);animation:mem-led 1.6s ease-in-out infinite;transition:background .25s,box-shadow .25s}
+@keyframes mem-led{50%{opacity:.4;box-shadow:0 0 2px #3dff7d}}
+#membership .mem-enter:hover{color:#ffa31f;text-shadow:0 0 6px rgba(255,154,31,.9)}
+#membership .mem-enter:hover i{background:#ffa31f;box-shadow:0 0 5px #ffa31f,0 0 11px rgba(255,154,31,.75);animation:none}
+#membership .mem-enter:focus,#membership .mem-ring:focus{outline:none}
+@media(prefers-reduced-motion:reduce){#membership .mem-enter i{animation:none}}
+

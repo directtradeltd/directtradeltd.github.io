@@ -1,0 +1,54 @@
+# Direct Trade — kök .htaccess (Apache / GoDaddy cPanel)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^leadership-message(?:/index\.html)?/?$ https://direct-trade.com.tr/deniz-aktan/ [R=301,L,NC]
+
+# Tek adres: https + www'suz (canonical: https://direct-trade.com.tr/)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://direct-trade.com.tr/$1 [R=301,L,NE]
+
+# Eski ürün sayfalarından Products overlay adreslerine
+RewriteRule ^products/catalysts-and-adsorbents(?:/index\.html)?/?$ /products/#catalysts-and-adsorbents [R=301,L,NE]
+RewriteRule ^products/catalysts-and-adsorbers(?:/index\.html)?/?$ /products/#catalysts-and-adsorbers [R=301,L,NE]
+RewriteRule ^products/chemical-products(?:/index\.html)?/?$ /products/#chemical-products [R=301,L,NE]
+RewriteRule ^products/construction-and-coatings-chemicals(?:/index\.html)?/?$ /products/#construction-and-coatings-chemicals [R=301,L,NE]
+RewriteRule ^products/equipment(?:/index\.html)?/?$ /products/#equipment [R=301,L,NE]
+RewriteRule ^products/fertilizers-and-additives(?:/index\.html)?/?$ /products/#fertilizers-and-additives [R=301,L,NE]
+RewriteRule ^products/food-and-pharma-ingredients(?:/index\.html)?/?$ /products/#food-and-pharma-ingredients [R=301,L,NE]
+RewriteRule ^products/industrial-chemicals(?:/index\.html)?/?$ /products/#industrial-chemicals [R=301,L,NE]
+RewriteRule ^products/industrial-equipment(?:/index\.html)?/?$ /products/#industrial-equipment [R=301,L,NE]
+RewriteRule ^products/industrial-minerals-and-pigments(?:/index\.html)?/?$ /products/#industrial-minerals-and-pigments [R=301,L,NE]
+RewriteRule ^products/oil-and-gas-chemicals(?:/index\.html)?/?$ /products/#oil-and-gas-chemicals [R=301,L,NE]
+RewriteRule ^products/polymers-and-resins(?:/index\.html)?/?$ /products/#polymers-and-resins [R=301,L,NE]
+
+# Eski (GoDaddy Website Builder) adreslerinden yeni adreslere 301
+RewriteRule ^process-eng-&-tech/?$ /process-eng---tech/ [R=301,L,NE]
+RewriteRule ^masterbatch-™mutlu/?$ /masterbatch--mutlu/ [R=301,L,NE]
+RewriteRule ^amberlite™-hpr4200-cl/?$ /amberlite--hpr4200-cl/ [R=301,L,NE]
+RewriteRule ^ucarsol™-ap-814/?$ /ucarsol--ap-814/ [R=301,L,NE]
+RewriteRule ^ucarsol™-gt-608/?$ /ucarsol--gt-608/ [R=301,L,NE]
+RewriteRule ^amberlite™-hpr1300-h/?$ /amberlite--hpr1300-h/ [R=301,L,NE]
+RewriteRule ^amberlite™-hpr650-h/?$ /amberlite--hpr650-h/ [R=301,L,NE]
+RewriteRule ^ucarsol™-gt-900-antifoam/?$ /ucarsol--gt-900-antifoam/ [R=301,L,NE]
+RewriteRule ^directtrade/?$ / [R=301,L,NE]
+RewriteRule ^information-service/?$ /company-information/ [R=301,L,NE]
+RewriteRule ^ucarsol™-propanol/?$ /ucarsol--propanol/ [R=301,L,NE]
+RewriteRule ^ucarsol™-nh-608/?$ /ucarsol--nh-608/ [R=301,L,NE]
+RewriteRule ^corporate-governance/?$ /company-information/ [R=301,L,NE]
+RewriteRule ^partners-suppliers/?$ /activity-fields/ [R=301,L,NE]
+RewriteRule ^solutions-partners/?$ /activity-fields/solutions-partners/ [R=301,L,NE]
+RewriteRule ^solutions-suppliers/?$ /activity-fields/companies/ [R=301,L,NE]
+</IfModule>
+
+# v371 — HTML pages are re-checked with the server on every visit, so a newly uploaded version shows at once
+# (images, videos, CSS and JS keep normal browser caching)
+<IfModule mod_headers.c>
+<FilesMatch "\.html?$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>

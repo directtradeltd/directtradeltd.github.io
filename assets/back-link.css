@@ -1,0 +1,16 @@
+/* Direct Trade — tek geri butonu görünümü (v461).
+   Sadece GÖRÜNÜM: ikon, yazı, renk, hover, animasyon.
+   Konum / margin / padding / position / gizleme kuralları sayfaların kendi CSS'inde kalır. */
+.industry-back.back-link,.ct-back.back-link{display:inline-flex}
+html body a.back-link{align-items:center;gap:8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:color .2s ease}
+html body a.back-link:hover,html body a.back-link:active,html body a.back-link:focus-visible{text-decoration:none}
+html body a.back-link svg{display:block;flex:none;width:16px;height:16px;transition:none;animation:back-link-nudge 2.4s ease-in-out infinite}
+html body a.back-link.back-link--dark{color:#ffd400}
+html body a.back-link.back-link--dark:hover,html body a.back-link.back-link--dark:active{color:#39c6ee}
+html body a.back-link.back-link--light{color:#066fc5}
+html body a.back-link.back-link--light:hover,html body a.back-link.back-link--light:active{color:#04508f}
+html body a.back-link:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@keyframes back-link-nudge{0%,100%{opacity:1;transform:translateX(0)}50%{opacity:.4;transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){html body a.back-link svg{animation:none}}
+/* Satır yüksekliği korunur: yazı 14px olsa da kutu eski ölçüsünde kalır, alttaki içerik yer değiştirmez. */
+html body a.back-link.industry-back{line-height:26.4px}

@@ -1,0 +1,65 @@
+
+/* The complete original text remains in flow; animation and cursor consume zero layout space. */
+.corp-portal-anim{position:relative;color:#33ff66;display:inline-block;white-space:nowrap;flex-shrink:0;text-decoration:none;cursor:pointer}
+.corp-portal-anim .country-animation{display:none;position:absolute;inset:0;padding:inherit;color:inherit;pointer-events:none;box-sizing:border-box}
+.corp-portal-anim.is-typing .country-layout{color:transparent}
+.corp-portal-anim.is-typing .country-animation{display:block}
+.corp-portal-anim .country-character{visibility:hidden}
+.corp-portal-anim .country-character.is-written{visibility:visible}
+.corp-portal-anim .country-cursor{position:relative;width:.55em;height:1em;background:#33ff66;pointer-events:none;animation:country-cursor-blink 1s steps(1,end) infinite}
+.corp-portal-anim .country-animation .country-cursor{position:absolute}
+@keyframes country-cursor-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.corp-portal-anim.is-typing .country-layout{color:#33ff66}.corp-portal-anim.is-typing .country-animation{display:none}}
+#corporate-footer-portal{padding-right:.7em;text-align:right;margin-left:auto}
+
+/* Site Map link and separate connection indicator. */
+html body>footer>.footer-sitemap,
+html body>footer.dt-site-footer>.footer-sitemap,
+.portal-footer>.footer-sitemap {
+  display:inline-flex;align-items:center;gap:3px;flex:none;
+  color:#ffd400;white-space:nowrap;text-decoration:none;
+}
+html body>footer>.footer-sitemap,
+html body>footer.dt-site-footer>.footer-sitemap {margin-left:calc(41px - .9698em)}
+.footer-sitemap-link:focus-visible {outline:2px solid #ffd400;outline-offset:4px;border-radius:2px}
+.portal-footer>.footer-sitemap {margin-left:auto}
+@media(max-width:700px){
+  html body>footer>.footer-sitemap,
+  html body>footer.dt-site-footer>.footer-sitemap {display:inline-flex!important;margin-left:0}
+}
+ .footer-network-indicator .fx-map{display:block;flex:none;width:.9698em;height:.8708em;overflow:visible}
+ .footer-network-indicator .fx-base{fill:currentColor;fill-opacity:.12;stroke:none}
+ .footer-network-indicator .fx-line{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .footer-network-indicator .fx-led{stroke:none;opacity:1}
+ .footer-network-indicator .fx-g{fill:#27d968;filter:drop-shadow(0 0 1.4px #27d968);animation:fx-lg 3.3s step-end infinite}
+ .footer-network-indicator .fx-r{fill:#ff3b30;filter:drop-shadow(0 0 1.4px #ff3b30);animation:fx-lr 2.7s step-end infinite}
+ .footer-network-indicator .fx-b{fill:#2a8bff;filter:drop-shadow(0 0 1.4px #2a8bff);animation:fx-lb var(--lb,1.9s) step-end infinite}
+@keyframes fx-lg{0%{opacity:1}69.7%{opacity:0}72.73%{opacity:1}75.76%{opacity:0}78.79%{opacity:1}81.82%{opacity:0}100%{opacity:0}}
+@keyframes fx-lb{0%{opacity:1}47.37%{opacity:0}52.63%{opacity:1}57.89%{opacity:0}63.16%{opacity:1}68.42%{opacity:0}73.68%{opacity:1}78.95%{opacity:0}100%{opacity:0}}
+@keyframes fx-lr{0%{opacity:.18}59.26%{opacity:1}62.96%{opacity:.18}66.67%{opacity:1}70.37%{opacity:.18}100%{opacity:.18}}
+@keyframes fx-lrs{0%{opacity:1}50%{opacity:.25}100%{opacity:.25}}
+ .footer-network-indicator[data-net="slow"] .fx-r{animation:fx-lrs 1.4s step-end infinite}
+@media(prefers-reduced-motion:reduce){ .footer-network-indicator .fx-led{animation:none!important;opacity:1}}
+ .footer-network-indicator:is([data-net="off"],[data-net="unreachable"]) .fx-g, .footer-network-indicator:is([data-net="off"],[data-net="unreachable"]) .fx-b{animation:none!important;opacity:0}
+ .footer-network-indicator:is([data-net="off"],[data-net="unreachable"]) .fx-r{animation:none!important;opacity:1}
+
+.footer-sitemap-link {color:inherit;text-decoration:none}
+.footer-sitemap-link:hover{color:#3dff7d;text-decoration:none}
+.footer-sitemap-link:focus-visible{color:#1478bc;text-decoration:none}
+.footer-network-indicator {display:inline-flex;align-items:center;flex:none;color:#ffd400;cursor:default}
+
+/* v512 — footer Contact icon: gold envelope with orbiting plane; envelope turns green on hover */
+.footer-contact{display:inline-flex;align-items:center;flex:none;margin-left:34px;margin-right:auto;padding:2px;color:#ffd400;text-decoration:none;border-radius:6px}
+html body>footer>.footer-dl:has(+.footer-contact),html body>footer.dt-site-footer>.footer-dl:has(+.footer-contact){margin-right:0}
+.fc-env{width:2em;height:2em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:color .3s,filter .3s}
+.fc-bd{fill:none}
+.fc-orb{transform-box:view-box;transform-origin:12px 12px;animation:fc-orb 4s linear infinite}
+.fc-ring{stroke:#ffd400;stroke-opacity:.4;stroke-dasharray:1.5 2;transition:stroke-opacity .3s}
+.fc-plane{filter:drop-shadow(0 0 1.6px #ffd400)}
+.footer-contact:hover .fc-env,.footer-contact:focus-visible .fc-env{color:#3dff7d;filter:drop-shadow(0 0 2.5px rgba(61,255,125,.8))}
+.footer-contact:hover .fc-orb,.footer-contact:focus-visible .fc-orb{animation-duration:1.6s}
+.footer-contact:hover .fc-ring,.footer-contact:focus-visible .fc-ring{stroke-opacity:.85}
+.footer-contact:focus-visible{outline:2px solid #ffd400;outline-offset:3px}
+@keyframes fc-orb{to{transform:rotate(360deg)}}
+@media(max-width:700px){.footer-contact{display:none}html body>footer>.footer-dl:has(+.footer-contact),html body>footer.dt-site-footer>.footer-dl:has(+.footer-contact){margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.fc-orb{animation:none}}

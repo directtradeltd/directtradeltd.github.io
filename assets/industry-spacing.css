@@ -1,0 +1,23 @@
+/* v294: Desktop industry detail spacing only.
+   Original vertical spacing = 55 + 85 + 28 = 168px.
+   Compact spacing = 12 + 12 + 12 = 36px; saving = 132px.
+   Fits without scrolling iff original content height - 132 <= viewport height.
+   Preserve natural overflow when that inequality cannot be satisfied.
+   At widths <= 1024px all original spacing rules remain in effect. */
+@media (min-width:1025px){
+  main > .content{padding-top:12px;padding-bottom:12px}
+  main > .content > .industry-back{margin-bottom:12px}
+}
+
+/* Approved equal-height industry frames, no text clipping. */
+@media(min-width:1025px){
+.industry-detail{align-items:stretch;min-height:clamp(320px,28vw,400px)}
+.industry-detail figure{position:relative;min-height:0}
+.industry-detail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.industry-detail article{padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.industry-description{margin-bottom:12px}
+.industry-detail h2{margin:0 0 10px}
+.industry-detail ul{margin:0 0 14px}
+.industry-detail li{margin-bottom:4px}
+.industry-detail .btn{margin-top:auto}
+}

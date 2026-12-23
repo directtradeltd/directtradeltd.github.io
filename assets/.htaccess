@@ -1,0 +1,11 @@
+# v394 — product and Download Center PDFs are view-only: no direct download from /assets/.
+# The Download Center service reads these files from disk and serves them only to the on-page viewer.
+<FilesMatch "(\.pdf$)">
+ <IfModule mod_authz_core.c>
+  Require all denied
+ </IfModule>
+ <IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+ </IfModule>
+</FilesMatch>

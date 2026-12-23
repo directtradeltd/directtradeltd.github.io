@@ -1,0 +1,25 @@
+/* v394 — product page document viewer (view only) */
+.pv{margin:6px 0 18px;border:1px solid var(--line,#dce6ee);border-radius:10px;overflow:hidden;background:#e3e9ee}
+.pv-box{height:min(70vh,820px);overflow:auto;padding:12px;text-align:center;-webkit-user-select:none;user-select:none}
+.pv-canvas{display:block;margin:0 auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);pointer-events:none}
+.pv-msg{margin:24px 0;color:#63788a;font-size:14px}
+.pv-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;background:#fff;border-top:1px solid var(--line,#dce6ee);font-size:13px;color:#173149}
+.pv-nav[hidden]{display:none}
+.pv-nav button{min-width:36px;min-height:30px;font-size:18px;line-height:1;border:1px solid var(--line,#dce6ee);border-radius:6px;background:#fff;color:#173149;cursor:pointer}
+.pv-nav button:disabled{opacity:.4;cursor:default}
+.pv-nav small{color:#63788a;margin-left:8px}
+.pv-caption{font-weight:600;margin:4px 0 8px}
+@media print{.pv{display:none!important}}
+
+/* v408: on the product document windows the "Site Map" button sits in the top-right corner (the tabs and titles use the left side) */
+#pdf-panel .sm-back-link.in-panel{left:auto;right:20px}
+/* v410: close (✕) in the top-right corner of the product document windows; "Site Map" (when shown) sits to its left */
+#pdf-panel .pv-x{position:absolute;top:14px;right:16px;z-index:7;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid #c9d6e2;background:#fff;color:#d92d2d;font:700 17px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#pdf-panel .pv-x:hover{background:#fdecec}
+#pdf-panel .pv-x:focus{outline:none}#pdf-panel .pv-x:focus-visible{outline:2px solid #066fc5;outline-offset:2px}
+#pdf-panel .sm-back-link.in-panel{right:60px}
+#pdf-panel .pv-tabs{margin-right:190px}
+#pdf-panel .pv-xbar{height:40px}
+#pdf-panel.has-pv-x .pv-box{height:min(calc(70vh - 46px),774px)}
+#pdf-panel.has-pv-x .pv-caption + .pv .pv-box{height:min(calc(70vh - 92px),728px)}
+@media(min-width:701px){#pdf-panel.has-pv-x{overflow-y:hidden}}  /* the content is sized to fit; this only removes a 2px margin scrollbar */

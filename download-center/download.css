@@ -1,0 +1,80 @@
+.dc-top,.dc-panel{position:relative}.dc-top{max-width:1240px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;flex-wrap:wrap}.dc-wordmark{color:#fff;font-size:22px;font-weight:700;letter-spacing:2px;text-decoration:none}.dc-wordmark small{display:block;font-size:9px;letter-spacing:2px}.dc-top nav{display:flex;flex-wrap:wrap;gap:14px}.dc-top nav a{font-size:12px;color:#fff;text-decoration:none;padding:7px 0}.dc-top nav [aria-current]{color:#39c6ee;border-bottom:2px solid #39c6ee}.dc-panel{width:min(94%,1040px);margin:0 auto 16px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 32px 100px #0005}.dc-content{padding:20px 36px}.dc-content h1{margin:0}.dc-title{display:block;width:440px;max-width:100%;height:auto}.dc-content .section-heading p{margin:0;color:var(--muted)}.dc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dc-document{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--pale);min-width:0;min-height:100px;color:var(--ink)}.dc-document[aria-pressed=true]{background:#e9f5fd;border:2px solid #079dce;padding:15px}.dc-document strong{display:block;font-size:14px;overflow-wrap:anywhere}.dc-document small{display:block;margin-top:6px;color:var(--muted);font-size:12px}.dc-pdf{border:1px solid var(--line);background:#fff;border-radius:4px;color:#0776a0;padding:5px;font-size:10px}#dc-viewer{margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.dc-tools{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;padding:16px 20px;background:var(--pale)}.dc-tools h2{font-size:17px;margin:0;overflow-wrap:anywhere}.dc-tools p{margin:3px 0 0;font-size:12px;color:var(--muted)}#dc-frame{display:block;width:100%;height:760px;height:75vh;min-height:440px;border:0;background:#e3e9ee}.dc-help{font-size:12px;padding:10px 20px;margin:0}.dc-tools .actions{margin:0}#dc-status:empty{display:none}@media(max-width:700px){.dc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-content{padding:20px 22px}.dc-top{padding:16px 20px}}@media(max-width:440px){.dc-grid{grid-template-columns:1fr}.dc-content{padding:16px}.dc-panel .portal-header{padding:18px}.dc-tools .actions a{padding:8px 0}}
+
+/* v287: paginated cards and a PDF dialog, closed until a document is selected. */
+.dc-list-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#dc-range{font-size:13px;color:var(--muted);margin:18px 0 8px}
+#dc-pagination{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+#dc-pagination button{border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);padding:8px 12px;min-width:40px;min-height:42px}
+#dc-pagination button[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}
+#dc-pagination button:disabled{opacity:.4;cursor:default}
+#dc-viewer{position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,1120px);max-width:1120px;height:90vh;height:90dvh;max-height:94dvh;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 24px 90px #0007;overflow:hidden}
+#dc-viewer:not([open]){display:none}
+#dc-viewer[open]{display:flex;flex-direction:column}
+#dc-viewer::backdrop{background:#021527bb;backdrop-filter:blur(4px)}
+#dc-viewer .dc-tools{flex-shrink:0}
+#dc-frame{height:auto;min-height:0;flex:1;width:100%}
+#dc-viewer .dc-help{flex-shrink:0}
+body:has(#dc-viewer[open]){overflow:hidden}
+#dc-documents{scroll-margin-top:16px}
+@media(max-width:540px){#dc-viewer .dc-tools{padding:12px;gap:8px}#dc-viewer .dc-tools h2{font-size:15px}#dc-viewer .actions{gap:14px}#dc-viewer .dc-help{padding:8px 12px}.dc-list-actions{margin-top:8px}}
+
+
+
+/* v290: approved top-to-bottom green arrow fill. */
+.dc-animated-logo{position:relative;display:block;width:360px;max-width:100%;line-height:0}
+.dc-animated-logo .dc-title{position:relative;z-index:1;width:100%}
+.dc-animated-logo .dt-arrow{position:absolute;z-index:2;left:5.555556%;top:32.894737%;width:4.62963%;height:30.701754%;background:#fff;clip-path:polygon(33.333% 0,66.667% 0,66.667% 51.429%,100% 51.429%,50% 100%,0 51.429%,33.333% 51.429%);overflow:hidden}
+.dc-animated-logo .dt-water{position:absolute;inset:-8% -30% 0;background:linear-gradient(90deg,#13a543,#43e978 52%,#0db647);border-radius:0 0 45% 40% / 0 0 9% 6%;animation:dt-waterfall 2.8s linear infinite;will-change:transform}
+.dc-animated-logo .dt-water::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(175deg,transparent 0 15%,#a3ffb947 21%,transparent 28%);animation:dt-ripples 1.2s linear infinite}
+@keyframes dt-waterfall{0%{transform:translateY(-105%)}48%,62%{transform:translateY(0)}100%{transform:translateY(110%)}}
+@keyframes dt-ripples{from{transform:translateY(-25%)}to{transform:translateY(25%)}}
+@media(prefers-reduced-motion:reduce){.dc-animated-logo .dt-water,.dc-animated-logo .dt-water::after{animation:none;transform:none}}
+
+/* v291: disable selection on Download Center page content. */
+body{-webkit-user-select:none;user-select:none}
+:is(input,textarea,select,[contenteditable]){-webkit-user-select:text;user-select:text}
+
+/* v293: compact spacing; logo and Refresh share a real layout row. */
+.dc-panel>.portal-header{padding-top:15px;padding-bottom:15px}
+.dc-heading-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px}
+.dc-heading-row h1{flex:0 1 360px;min-width:0}
+.dc-heading-row #dc-refresh{flex:0 0 auto;margin-left:auto;transform:none}
+.dc-content>.section-heading{margin-bottom:12px;gap:8px 16px}
+.dc-list-actions{margin-top:0}
+@media(max-width:540px){.dc-heading-row{flex-wrap:wrap;gap:12px}.dc-heading-row h1{flex-basis:100%}}
+
+/* v302 — compact Close button */
+#dc-close{padding:5px 11px;font-size:12px;font-weight:600;line-height:1.4;min-height:0;border-radius:6px}
+
+/* v307 — animated background (molecules + particles + waves), replaces the photo */
+.backdrop-art{background:radial-gradient(ellipse at 50% 45%,#0c385055,transparent 65%),#071d32;overflow:hidden;isolation:isolate}
+.backdrop-art>.intro-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;animation:dc-canvas-in 1.4s ease-out both}
+@keyframes dc-canvas-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.backdrop-art>.intro-canvas{animation:none}}
+
+/* v316 — no wordmark; menu centered on desktop, single swipeable row on mobile */
+.dc-top{justify-content:center}
+.dc-top nav{justify-content:center}
+@media(max-width:700px){
+  .dc-top{display:block;padding:10px 0 6px}
+  .dc-wordmark{display:none}
+  .dc-top nav{flex-wrap:nowrap;justify-content:flex-start;gap:20px;overflow-x:auto;overflow-y:hidden;padding:0 22px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 34px),transparent 100%)}
+  .dc-top nav::-webkit-scrollbar{display:none}
+  .dc-top nav a{flex:none;white-space:nowrap;font-size:13px;padding:8px 0;scroll-snap-align:center}
+}
+/* v317 — desktop: 15px menu (same row height, no layout shift) + blue LED underline on hover */
+@media(min-width:701px){
+  .dc-top nav a{position:relative;font-size:15px;padding:4.66px 0}
+  .dc-top nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#39c6ee;
+    box-shadow:0 0 4px #39c6ee,0 0 10px rgba(57,198,238,.75),0 0 18px rgba(57,198,238,.45);transform:scaleX(0);opacity:0;transition:transform .32s cubic-bezier(.2,.75,.2,1),opacity .2s ease}
+  .dc-top nav a:not([aria-current]):hover::after,.dc-top nav a:not([aria-current]):focus-visible::after{transform:scaleX(1);opacity:1}
+  .dc-top nav a:not([aria-current]):focus-visible{outline:none}
+}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){.dc-top nav a::after{transition:none}}
+@media(min-width:701px) and (max-width:779px){.dc-top nav a{font-size:13px;padding:6.5px 0}}
+
+/* v453: document viewer header - title with its type and size on one line */
+#dc-viewer .dc-tools>div:first-child{display:flex;align-items:baseline;gap:10px;flex:1 1 0;min-width:0;white-space:nowrap}
+#dc-viewer .dc-tools h2{min-width:0;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+#dc-viewer .dc-tools p{margin:0;flex:none}

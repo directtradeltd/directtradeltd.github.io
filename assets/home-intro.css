@@ -1,0 +1,33 @@
+body.home main{display:flex;flex-direction:column;flex:1 0 auto}
+body.home main>.hero{flex-shrink:0}
+.home-intro{flex:1;display:flex;align-items:center;position:relative;padding:28px 7%;background:radial-gradient(ellipse at 95% 30%,#0c385044,transparent 60%),#071d32;border-top:1px solid #5d9bb520}
+.intro-inner{width:100%;max-width:1250px;margin:auto}
+.intro-heading{max-width:850px}
+.intro-eyebrow{font:600 10px/1.5 Arial;letter-spacing:.2em;color:#75bfe4;margin:0 0 10px}
+.intro-heading h2{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.035em;margin:0;color:#f4f9fc;font-weight:500}
+.intro-heading h2 span{color:#83c8e9}
+.intro-description{font-size:14px;line-height:1.6;color:#bacbd8;max-width:670px;margin:12px 0 20px}
+.intro-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.intro-links>a{display:block;padding:18px 20px;border:1px solid #32526b;border-radius:8px;background:#ffffff03;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.intro-links>a:hover,.intro-links>a:focus-visible{background:#12374b;border-color:#75bfe4;transform:translateY(-3px)}
+.intro-number{color:#77bfe6;font-size:10px;letter-spacing:.15em;font-weight:600}
+.intro-links h3{font-size:18px;font-weight:500;color:white;margin:8px 0 4px;line-height:1.3}
+.intro-links p{color:#b0c2d1;font-size:12px;margin:0 0 14px;line-height:1.5}
+.intro-link-label{display:flex;align-items:center;justify-content:space-between;color:#e2f1fa;font-size:12px;font-weight:600}
+.intro-link-label>span{color:#80c6eb;font-size:20px;line-height:1}
+.intro-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:18px}
+.intro-bottom>span{font-size:11px;color:#8ea7ba}
+.intro-bottom>a{display:inline-flex;gap:24px;align-items:center;background:#1478bc;color:white;border-radius:5px;padding:10px 16px;font-size:12px;font-weight:600;text-decoration:none}
+.intro-bottom>a:hover{background:#2089cb}
+@keyframes intro-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.intro-heading,.intro-links>a,.intro-bottom{animation:intro-enter .65s ease-out both}
+.intro-links>a:nth-child(1){animation-delay:.12s}.intro-links>a:nth-child(2){animation-delay:.24s}.intro-links>a:nth-child(3){animation-delay:.36s}.intro-bottom{animation-delay:.45s}
+@media(max-width:700px){.home-intro{padding:28px 7%}.intro-links{grid-template-columns:1fr;gap:12px}.intro-bottom{align-items:flex-start;flex-direction:column}.intro-heading h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.intro-heading,.intro-links>a,.intro-bottom{animation:none}.intro-links>a{transition:none}}
+/* v300 — animated intro background (molecules + particles + waves) */
+.home-intro{overflow:hidden;isolation:isolate}
+.intro-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;animation:intro-canvas-in 1.4s ease-out both}
+.intro-inner{position:relative;z-index:1}
+.intro-links>a{background:#071d32b8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes intro-canvas-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro-canvas{animation:none}}

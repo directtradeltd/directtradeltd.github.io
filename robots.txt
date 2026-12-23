@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://direct-trade.com.tr/sitemap.xml

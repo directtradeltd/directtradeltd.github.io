@@ -1,0 +1,16 @@
+/* Shared Industries heading geometry; keep nav clearance and title content. */
+:root{--dt-title-size:clamp(32px,4.2vw,60px);--dt-head-top:130px;--dt-head-bottom:20px;--dt-head-height:calc(var(--dt-head-top) + var(--dt-title-size)*1.15 + var(--dt-head-bottom))}
+body main .page-heading,body main .am-hero,body.home main .hero{box-sizing:border-box;height:var(--dt-head-height);min-height:var(--dt-head-height);max-height:var(--dt-head-height);padding:var(--dt-head-top) 7% var(--dt-head-bottom);position:relative;display:flex;align-items:center;margin:0}
+body main .page-heading>.heading-copy,body main .am-hero>.am-hero-text,body.home main .hero>.hero-copy{position:absolute;left:7%;right:7%;top:var(--dt-head-top);bottom:auto;max-width:1100px;padding:0;margin:0;transform-origin:left top}
+body main .page-heading h1,body main .am-hero h1,body.home main .hero h1{font-size:var(--dt-title-size);line-height:1.15;margin:0;letter-spacing:-.035em;max-width:1000px}
+body main .am-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.home main{min-height:0}
+body.home .hero-copy p{margin:4px 0;font-size:14px;line-height:1.4}
+@media(max-width:1250px){:root{--dt-head-top:118px}}
+@media(min-width:701px) and (max-width:1024px){:root{--dt-head-height:300px;--dt-head-bottom:56px}}
+@media(max-width:700px){:root{--dt-title-size:clamp(30px,7.8vw,46px);--dt-head-top:95px;--dt-head-bottom:52px;--dt-head-height:255px}}
+/* v305 — smaller white titles on inner pages (header height unchanged; homepage unchanged) */
+:root{--dt-inner-title-size:clamp(28px,3vw,44px)}
+@media(max-width:700px){:root{--dt-inner-title-size:clamp(26px,6.5vw,36px)}}
+html body:not(.home) main .page-heading h1,html body:not(.home) main .page-heading .heading-copy h2,html body:not(.home) main .am-hero h1{font-size:var(--dt-inner-title-size)}
+html body#dt-activities-preview main .page-heading .heading-copy h1{font-size:var(--dt-inner-title-size)}

@@ -1,0 +1,165 @@
+/* Direct Trade — Applications (Select a Market): mosaic + presentation card (v332) */
+html body .am{position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;overflow:hidden;isolation:isolate;color:#dbe6ef;font-family:Arial,Helvetica,sans-serif;
+ height:calc(100svh - var(--dt-head-height,219px) - var(--dt-footer-h,48px));min-height:360px;--h:597px;--side:max(40px,calc((100% - 1250px)/2));
+ background:radial-gradient(ellipse at 70% 60%,#0e3c58 0%,transparent 60%),radial-gradient(ellipse at 10% 0%,#0c3048 0%,transparent 55%),#071d32}
+.am>.intro-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.am>:not(.intro-canvas){z-index:1}
+.am-top{position:absolute;left:var(--side);right:var(--side);top:calc(var(--h)*.045);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:5}
+.am-eye{margin:0 0 4px;font-size:11px;letter-spacing:.22em;font-weight:700;color:#75bfe4}
+.am-title{margin:0;font-size:clamp(20px,calc(var(--h)*.05),30px);line-height:1.2;color:#fff;font-weight:700;letter-spacing:-.4px}
+.am-ctrl{display:flex;align-items:center;gap:10px}.am-back{display:inline-flex;margin-right:6px;line-height:normal}
+.am-count{font:700 13px Arial,sans-serif;color:#9fb3c4;letter-spacing:.08em;min-width:56px;text-align:right}.am-count b{color:#fff;font-size:16px}
+.am-btn{width:34px;height:34px;border-radius:50%;border:1px solid #5d9bb566;background:#0c2340;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;padding:0}.am-btn:hover{background:#1478bc}
+.am-btn:focus-visible,.am-tile:focus-visible,.am-go:focus-visible,.am-back:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.am-prog{position:absolute;left:0;bottom:0;height:1px;background:#39c6ee;opacity:.4;z-index:6;width:0}
+.am-grid{position:absolute;left:var(--side);top:calc(var(--h)*.18);bottom:calc(var(--h)*.06);width:calc((100% - 2*var(--side))*.5);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
+.am-tile{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid #ffffff1f;text-decoration:none;color:#fff;transition:transform .35s,border-color .3s,filter .3s,box-shadow .3s;filter:brightness(.7)}
+.am-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.am-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#071d32dd)}
+.am-tag{position:absolute;left:8px;right:8px;bottom:6px;z-index:2;font:700 10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
+.am-t{display:none}
+.am-tile:hover{filter:none}.am-tile.on{filter:none;border-color:#39c6ee;box-shadow:0 0 0 2px #39c6ee,0 10px 26px #0008;transform:scale(1.04);z-index:2}
+.am-detail{position:absolute;right:var(--side);top:calc(var(--h)*.18);bottom:calc(var(--h)*.06);width:calc((100% - 2*var(--side))*.5 - 28px);display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:16px;overflow:hidden;background:#0c2740;border:1px solid #39c6ee55;box-shadow:0 26px 60px #0009}
+.am-detail img{width:100%;height:100%;object-fit:cover;display:block}
+.am-db{padding:calc(var(--h)*.025) 22px;display:flex;flex-direction:column;gap:calc(var(--h)*.014)}
+.am-pill{align-self:flex-start;font:700 10.5px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#062033;background:#39c6ee;border-radius:999px;padding:3px 9px}
+.am-db h3{margin:0;font-size:clamp(18px,calc(var(--h)*.04),26px);color:#fff}.am-db p.am-d{margin:0;font-size:14px;line-height:1.55;color:#b9cadb}
+.am-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#39c6ee;color:#062033;border-radius:6px;padding:9px 14px;font:700 13px Arial,sans-serif;text-decoration:none}.am-go:hover{background:#7fdcf6}
+.am-swap{animation:am-swap .6s cubic-bezier(.2,.75,.2,1)}@keyframes am-swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-height:560px) and (min-width:701px){.am-db p.am-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}}
+@media(max-width:1024px) and (min-width:701px){.am-title{font-size:20px}.am-back{display:none}}
+@media(prefers-reduced-motion:reduce){.am-tile{transition:none}.am-swap{animation:none}}
+@media(max-width:700px){
+ html body .am{height:auto;min-height:0;padding:18px 16px 24px;overflow:visible}
+ .am-top{position:static;margin:0 0 14px;flex-direction:column;align-items:flex-start;gap:8px}.am-title{font-size:20px}
+ .am-count,.am-btn,.am-detail,.am-prog{display:none}.am-back{font-size:14px}
+ .am-grid{position:static;width:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}
+ .am-tile{aspect-ratio:1/1;filter:none;transform:none!important}.am-tag{top:8px;bottom:auto;left:8px;right:auto;background:#39c6ee;color:#062033;border-radius:999px;padding:3px 8px;font-size:9px}
+ .am-t{display:block;position:absolute;left:10px;right:10px;bottom:9px;z-index:2;font-size:13.5px;line-height:1.25}
+}
+/* market overlay (v333) */
+.amo{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}
+.amo[hidden]{display:none}
+.amo-bd{position:absolute;inset:0;background:rgba(3,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.amo-p{position:relative;width:min(1100px,100%);max-height:calc(100svh - 48px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#0e3c58,#071d32 70%);border:1px solid #39c6ee55;box-shadow:0 30px 80px #0009;color:#dbe6ef;font-family:Arial,Helvetica,sans-serif}
+.amo-img{position:relative;min-height:0}.amo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amo-b{display:flex;flex-direction:column;gap:14px;padding:26px 30px 28px;overflow:auto;min-height:0}
+.amo-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.amo-close{display:inline-flex;align-items:center;gap:5px;background:#0c2340;color:#fff;border:1px solid #5d9bb566;border-radius:6px;padding:5px 11px;font:600 12px/1.4 Arial,sans-serif;cursor:pointer}.amo-close:hover{background:#1478bc}
+.amo-close:focus-visible,.amo-cta:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.amo-b h2{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.15;color:#fff;letter-spacing:-.4px}
+.amo-d{margin:0;font-size:15px;line-height:1.65;color:#b9cadb}
+.amo-sub{margin:4px 0 0;font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#75bfe4}
+.amo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.amo-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#e3edf5}.amo-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#39c6ee;box-shadow:0 0 8px #39c6ee}
+.amo-cta{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:4px;background:#39c6ee;color:#062033;border-radius:6px;padding:10px 16px;font:700 13.5px Arial,sans-serif;text-decoration:none}.amo-cta:hover{background:#7fdcf6}
+.amo-load{padding:40px;text-align:center;color:#9fb3c4}
+body.amo-open{overflow:hidden}
+@media(max-height:620px) and (min-width:701px){.amo-b{gap:10px;padding:18px 24px}.amo-d{font-size:13.5px;line-height:1.5}.amo-list li{font-size:13px}}
+@media(max-width:700px){.amo{padding:0;place-items:stretch}.amo-p{width:100%;max-height:none;height:100%;border-radius:0;grid-template-columns:1fr;grid-template-rows:200px 1fr;overflow:auto}.amo-b{overflow:visible;padding:18px 18px 28px}.amo-cta{align-self:stretch;justify-content:center}}
+/* industries variant: 20 tiles in 5 × 4 (v334) */
+.am--ind .am-grid{grid-template-columns:repeat(5,1fr)}
+.am--ind .am-tag{font-size:9.5px;letter-spacing:.06em}
+.am-pill[hidden]{display:none}
+@media(max-width:700px){.am--ind .am-grid{grid-template-columns:1fr 1fr}.am--ind .am-tag{display:none}}
+.amo-close{margin-left:auto}
+/* technologies variant (v335) */
+.am--tech .am-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+.am--tech .am-tag{font-size:11px}
+.am-chips{display:flex;flex-wrap:wrap;gap:5px}.am-chips span,.am-more{font-size:11px;padding:3px 9px;border-radius:999px;background:#12344f;border:1px solid #2c5578;color:#cfe3f3}.am-more{background:transparent;color:#75bfe4}
+@media(max-height:560px) and (min-width:701px){.am-chips span:nth-child(n+6){display:none}}
+.amo-p--items .amo-b{overflow:auto}
+.amo-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amo-items li{display:flex;gap:10px;align-items:flex-start;background:#0c2740;border:1px solid #ffffff1a;border-radius:10px;padding:8px}
+.amo-items img{flex:none;width:54px;height:54px;border-radius:7px;object-fit:cover;background:#fff}
+.amo-items b{display:block;font-size:13px;line-height:1.3;color:#fff}.amo-items span{display:block;font-size:12px;line-height:1.4;color:#9fb3c4;margin-top:3px}
+@media(max-width:700px){.am--tech .am-grid{grid-template-rows:none}.amo-items{grid-template-columns:1fr}}
+/* technology overlay: hover a product to show it large (v337) */
+.amo-img .amo-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
+.amo-img .amo-l.on{opacity:1;transform:none}
+.amo-cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(180deg,transparent,#071d32ee 55%);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s;pointer-events:none}
+.amo-cap.on{opacity:1;transform:none}.amo-cap b{display:block;font-size:clamp(20px,2vw,28px);line-height:1.2;color:#fff}.amo-cap span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:#c9d8e6}
+.amo-items li{cursor:pointer;transition:border-color .25s,background-color .25s}.amo-items li:hover,.amo-items li.on{border-color:#39c6ee;background:#12344f}.amo-items li:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.amo-img .amo-l,.amo-cap{transition:none}}
+@media(max-width:700px){.amo-cap{padding:40px 16px 12px}.amo-cap b{font-size:18px}.amo-cap span{font-size:13px}}
+@media(min-width:701px){.amo-p--items{width:min(1040px,100%);grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:minmax(0,1fr)}.amo-p--items .amo-img{height:100%}.amo-p--items .amo-b{min-height:0;height:100%}}
+
+/* v340 — long product lists: 504px window, list scrolls inside with a slim scrollbar */
+.amo-p--items .amo-b{scrollbar-width:thin;scrollbar-color:#39c6ee55 transparent}.amo-p--items .amo-b::-webkit-scrollbar{width:6px}.amo-p--items .amo-b::-webkit-scrollbar-thumb{background:#39c6ee55;border-radius:3px}.amo-p--items .amo-b::-webkit-scrollbar-track{background:transparent}
+
+/* v409: links inside activity/product windows (Learn more, product pages) */
+.amo-items .amo-links{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.amo-items .amo-links a{font:700 12.5px Arial,sans-serif;color:#7fd8f7;text-decoration:none}.amo-items .amo-links a:hover{color:#fff;text-decoration:underline}
+.amo.amo-c1 .amo-items span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.amo.amo-c2 .amo-items span{display:none}
+
+/* v457: soft transition in the large panel (Applications, Industries, Technologies).
+   New image: fades in over the old one (1 s) while zooming slowly from 1.07 to 1 (3.4 s). Text: old fades out,
+   new lines glide up one after another. Tiles: the highlight moves smoothly. */
+.am-media{position:relative;overflow:hidden;min-height:0;background:#0c2740}
+.am-media .am-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.am-media .am-l.am-in{animation:am-zin 3.4s cubic-bezier(.25,.6,.3,1) both}
+@keyframes am-zin{from{opacity:0;transform:scale(1.07)}30%{opacity:1}to{opacity:1;transform:scale(1)}}
+.am-dbs{display:grid;min-height:0}
+.am-dbs>.am-db{grid-area:1/1;min-width:0}
+.am-db.am-out{animation:am-fout .3s ease both;pointer-events:none}
+@keyframes am-fout{from{opacity:1}to{opacity:0}}
+.am-db.am-in>*{animation:am-up .6s cubic-bezier(.2,.7,.2,1) both}
+.am-db.am-in>*:nth-child(1){animation-delay:.2s}.am-db.am-in>*:nth-child(2){animation-delay:.28s}.am-db.am-in>*:nth-child(3){animation-delay:.36s}.am-db.am-in>*:nth-child(4){animation-delay:.44s}.am-db.am-in>*:nth-child(5){animation-delay:.52s}.am-db.am-in>*:nth-child(6){animation-delay:.6s}
+@keyframes am-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.am-tile{transition:transform .45s ease,border-color .45s ease,filter .45s ease,box-shadow .45s ease}
+@media(prefers-reduced-motion:reduce){.am-media .am-l.am-in,.am-db.am-in>*,.am-db.am-out{animation:none}.am-db.am-out{display:none}.am-tile{transition:none}}
+
+/* v459: Technologies only - the image fills the whole card; counter, title and button sit on its lower edge
+   over a dark gradient, title left and button right. Transitions are unchanged (v457). */
+.am--tech .am-detail{grid-template-rows:minmax(0,1fr) 0}
+.am--tech .am-dbs{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(180deg,transparent 0,#071d32b3 40%,#071d32f0 100%);pointer-events:none}
+.am--tech .am-dbs>.am-db{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:3px;align-items:end;padding-top:52px;pointer-events:auto}
+.am--tech .am-db>.am-eye{grid-column:1;grid-row:1;color:#e6f3fb;text-shadow:0 1px 4px #000c}
+.am--tech .am-db>h3{grid-column:1;grid-row:2;text-shadow:0 2px 8px #000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am--tech .am-db>.am-go{grid-column:2;grid-row:1/3;align-self:end;white-space:nowrap}
+
+/* v463: Industries only (.am--card) - same card logic as Technologies (v459): the image fills the whole card; counter, title and button
+   sit on its lower edge over a dark gradient, title left and button right. Description is not shown in the card (kept in the HTML). */
+.am--card .am-detail{grid-template-rows:minmax(0,1fr) 0}
+.am--card .am-dbs{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(180deg,transparent 0,#071d32b3 40%,#071d32f0 100%);pointer-events:none}
+.am--card .am-dbs>.am-db{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:3px;align-items:end;padding-top:52px;pointer-events:auto}
+.am--card .am-db>.am-eye{grid-column:1;grid-row:1;color:#e6f3fb;text-shadow:0 1px 4px #000c}
+.am--card .am-db>h3{grid-column:1;grid-row:2;text-shadow:0 2px 8px #000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am--card .am-db>.am-go{grid-column:2;grid-row:1/3;align-self:end;white-space:nowrap}
+.am--card .am-db>.am-d,.am--card .am-db>.am-pill{display:none}
+
+/* v471: Products page overlays only (body.products-preview) - no visible scrollbar/arrows in the long lists (content stays scrollable by wheel, touch and keyboard); smaller "Discuss Your Requirements" button */
+body.products-preview .amo-p--items .amo-b{scrollbar-width:none}
+body.products-preview .amo-p--items .amo-b::-webkit-scrollbar{display:none}
+body.products-preview .amo-cta{gap:6px;margin-top:2px;border-radius:5px;padding:7px 12px;font-size:12px}
+
+/* v473: fourth fit level for the Products page windows (added by products-fan.js fit() only when descriptions hidden still do not fit): compact list, so the window never needs to scroll */
+.amo.amo-c3 .amo-b{gap:8px;padding:16px 24px 18px}
+.amo.amo-c3 .amo-b h2{font-size:20px}
+.amo.amo-c3 .amo-items{gap:6px}
+.amo.amo-c3 .amo-items li{padding:6px;gap:8px}
+.amo.amo-c3 .amo-items img{width:40px;height:40px}
+.amo.amo-c3 .amo-items span{display:none}
+.amo.amo-c3 .amo-items .amo-links{margin:3px 0 0}
+
+/* v474: Download Center look for the three "Learn more" windows only (.amo--dc is set by products-fan.js for Chemical Products, Catalysts & Adsorbents, Process Equipment): light panel, light item cards, small framed thumbnails, selected = light blue with 2px blue border */
+.dc-sub{display:none}
+.amo--dc .amo-p{background:#fff;border:0;border-radius:18px;box-shadow:0 32px 100px #0007;color:#173149}
+.amo--dc .amo-b{background:#fff;color:#173149;gap:12px;padding:22px 26px 24px}
+.amo--dc .amo-close{background:#f3f7fb;color:#173149;border:1px solid #dce6ee}.amo--dc .amo-close:hover{background:#e9f5fd}
+.amo--dc .amo-b h2{color:#173149;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.3px}
+.amo--dc .dc-sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:-6px 0 2px;color:#63788a;font-size:13px}
+.amo--dc .amo-load{color:#63788a}
+.amo--dc .amo-items{gap:12px}
+.amo--dc .amo-items li{background:#f3f7fb;border:1px solid #dce6ee;border-radius:9px;padding:14px;gap:12px;min-height:84px;color:#173149}
+.amo--dc .amo-items li:hover,.amo--dc .amo-items li.on{background:#e9f5fd;border:2px solid #079dce;padding:13px}
+.amo--dc .amo-items img{width:48px;height:48px;border:1px solid #dce6ee;background:#fff;border-radius:4px;padding:3px;object-fit:cover}
+.amo--dc .amo-items b{color:#173149;font-size:14px;overflow-wrap:anywhere}
+.amo--dc .amo-items span{color:#63788a;font-size:12px;margin-top:6px}
+.amo--dc .amo-items .amo-links a{color:#066fc5}.amo--dc .amo-items .amo-links a:hover{color:#173149}
+.amo--dc .amo-cta{background:#066fc5;color:#fff}.amo--dc .amo-cta:hover{background:#0a84e6}
+.amo.amo--dc.amo-c2 .amo-items li{min-height:0}
+.amo.amo--dc.amo-c3 .amo-b{gap:8px;padding:14px 22px 16px}
+.amo.amo--dc.amo-c3 .dc-sub{display:none}
+.amo.amo--dc.amo-c3 .amo-items li{padding:7px;min-height:0;gap:8px}
+.amo.amo--dc.amo-c3 .amo-items li:hover,.amo.amo--dc.amo-c3 .amo-items li.on{padding:6px}
+.amo.amo--dc.amo-c3 .amo-items img{width:40px;height:40px}

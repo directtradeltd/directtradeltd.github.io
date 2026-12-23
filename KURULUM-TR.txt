@@ -1,0 +1,43 @@
+DIRECT TRADE — Kurulum Notları (güncel sürüm)
+
+Bu paket, yayındaki son sürümün HTML, CSS, JavaScript, görsel, video ve PDF dosyalarını içerir.
+
+KURULUM
+Bu ZIP'in İÇİNDEKİ TÜM DOSYA VE KLASÖRLERİ, hosting hesabınızın public_html
+(veya sitenizin kök) dizinine doğrudan yükleyin. Ayrı bir "dist" klasörü
+yoktur — yayına hazır dosyalar zaten paketin kökünde durur.
+
+Site tamamen statiktir; yayımlamak için Node.js veya Python gerekmez.
+.htaccess dosyası (v270 ile kök dizine eklendi) şunları sağlar:
+- eski GoDaddy adreslerinden yeni adreslere 16 adet 301 yönlendirme,
+- http ve www adreslerini https://direct-trade.com.tr/ adresine 301 ile toplama,
+- bulunamayan sayfalar için 404.html (ErrorDocument).
+Not: _redirects dosyası Netlify biçimindedir; Apache/GoDaddy onu okumaz.
+https yönlendirmesi için hosting hesabında SSL sertifikasının aktif olması gerekir. Bu dosyayı da yüklemeyi unutmayın
+(gizli dosyadır, "." ile başlar — dosya yöneticinizde "gizli dosyaları göster"
+seçeneğini açmanız gerekebilir).
+
+SAYFA YAPISI
+Her sayfa kendi klasöründe bir index.html olarak durur (örn. /products/,
+/technologies/), böylece adres çubuğunda hiçbir zaman ".html" uzantısı
+görünmez. Sitede toplam 79 herkese açık sayfa vardır (sitemap.xml içinde eksiksiz
+listelenmiştir).
+
+İLETİŞİM FORMU
+İletişim formu FormSubmit üzerinden denizaktanua@gmail.com adresine
+yönlendirilmiştir. İlk kullanımda gelen aktivasyon e-postasının onaylanması
+gerekir; onaylanmadan gönderilen mesajlar bu adrese ulaşmaz. E-posta
+teslimatı bu paket üzerinden ayrıca test edilmemiştir — canlıya alındıktan
+sonra bir test mesajı göndermeniz önerilir.
+
+SEO
+Deniz Aktan için kurucu/yazar bilgisi (structured data / JSON-LD) tüm
+sayfalara eklenmiştir. Canonical adresler direct-trade.com.tr içindir.
+Google görünürlüğü için bu alan adında herkese açık yayın ve Search Console
+kaydı/kontrolü gerekir. İndekslenme veya arama sıralaması garanti edilmez.
+
+DÜZENLEME İÇİN
+Bu paket yalnızca yayına hazır dosyaları içerir. İçerik/kod üzerinde
+değişiklik yapmak isterseniz, düzenlemeleri doğrudan bu ZIP içindeki HTML/CSS
+dosyaları üzerinden yapmanız önerilir — kaynak/üretim betikleri bu pakette
+yer almaz ve mevcut sayfa yapısıyla otomatik olarak eşleşmez.
