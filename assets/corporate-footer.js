@@ -2,9 +2,20 @@
  'use strict';
  const year = new Date().getFullYear();
  document.querySelectorAll('.copyright-year').forEach(label => { label.textContent = year; });
+ // The two portal dialogs have a separate footer inside the panel.
+ const mobile=matchMedia('(max-width: 700px)');
+ document.querySelectorAll('footer.portal-footer > span:first-child').forEach(label=>{
+  const original=label.textContent;
+  function syncLabel(){
+   const text=mobile.matches?'©'+year+' '+original:original;
+   if(label.textContent!==text)label.textContent=text;
+  }
+  syncLabel();
+  mobile.addEventListener('change',syncLabel);
+ });
  const roots=document.querySelectorAll('.corp-portal-anim');
  if(!roots.length)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px)');
  function init(root){
   const text=root.querySelector('.country-layout').textContent;
   const layer=document.createElement('span');
@@ -47,5 +58,11 @@
   window.addEventListener('resize',positionCursor,{passive:true});
   configure();
  }
- roots.forEach(init);
+ function startDesktop(){
+  if(mobile.matches)return;
+  mobile.removeEventListener('change',startDesktop);
+  roots.forEach(init);
+ }
+ if(mobile.matches)mobile.addEventListener('change',startDesktop);
+ else startDesktop();
 })();

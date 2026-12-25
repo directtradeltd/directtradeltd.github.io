@@ -1,0 +1,184 @@
+/* v528 | The mobile home and its welcome dialog share one visual viewport. */
+@media (max-width:700px) {
+  html {
+    height:100%;overflow:hidden;overscroll-behavior:none;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  body.home {
+    --screen:100vh;
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --bar:clamp(50px,10vh,76px);
+    --gutter:clamp(12px,4vw,22px);
+    --chapter:clamp(32px,6.4vh,50px);
+    --space:clamp(6px,2vh,18px);
+    --foot:clamp(34px,6vh,48px);
+    position:fixed;inset:0 0 auto;width:100%;height:var(--screen);min-height:0;
+    display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;
+  }
+  @supports (height:100dvh) {
+    body.home {
+      --screen:100dvh;--bar:clamp(50px,10dvh,76px);--foot:clamp(34px,6dvh,48px);
+      --chapter:clamp(32px,6.4dvh,50px);--space:clamp(6px,2dvh,18px);
+    }
+  }
+  body.home>header {
+    height:calc(var(--bar) + var(--safe-top));padding-block:var(--safe-top) 0;
+    padding-left:max(var(--gutter),env(safe-area-inset-left));
+    padding-right:max(var(--gutter),env(safe-area-inset-right))!important;
+    gap:6px;
+  }
+  body.home>header .brand {width:min(44vw,175px)}
+  body.home>header .brand img {height:min(48px,calc(var(--bar) - 8px))}
+  body.home>header .dt-greeting {margin-left:5px;flex-shrink:1}
+  body.home>header .dt-greeting svg {max-height:calc(var(--bar) - 12px)}
+  body.home>header nav.nav {
+    max-height:calc(var(--screen) - var(--bar) - var(--safe-top) - var(--safe-bottom) - 12px);
+    overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;
+  }
+  body.home>main#main {position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden}
+  body.home>main#main>section.hv {flex:1 1 0;height:auto;min-height:0;min-width:0}
+  body.home>footer {
+    flex:0 0 auto;min-height:0;height:calc(var(--foot) + var(--safe-bottom));
+    padding-block:0 var(--safe-bottom);
+  }
+  body.home>main,body.home>footer,body.home>header>:not(nav),
+  #membership,#membership::backdrop {touch-action:none;overscroll-behavior:none}
+  body.home .hv::after {height:calc(var(--safe-top) + var(--bar) + 12px)}
+  body.home .hv-b>.vb {
+    top:calc(var(--bar) + var(--safe-top));
+    left:env(safe-area-inset-left);right:env(safe-area-inset-right);
+    overflow:clip;
+  }
+  .home .hv .vb-chap {
+    inset:0 var(--gutter) auto;height:var(--chapter);gap:clamp(8px,3.5vw,16px);flex-wrap:nowrap;
+  }
+  .home .hv .vb-chap .vb-c {font-size:clamp(9px,2.85vw,11px);letter-spacing:.16em}
+  .home .hv .vb-line {top:var(--chapter);left:var(--gutter);right:var(--gutter)}
+  .home .hv .vb-sc {
+    inset:calc(var(--chapter) + var(--space)) var(--gutter) var(--space);
+    min-width:0;min-height:0;
+  }
+  /* Size the six photos from the free space below the actual text. */
+  .home .hv .vb-intro,.home .hv .vb-net,.home .hv .vb-sec {
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+    gap:var(--space);
+  }
+  .home .hv .vb-sc .big,.home .hv .vb-intro .ring,.home .hv .vb-net .wm,
+  .home .hv .vb-photo,.home .hv .vb-info {
+    position:relative;inset:auto;margin:0;max-width:none;min-height:0;min-width:0;
+    width:auto;height:auto;
+  }
+  .home .hv .vb-sc p.k {
+    font-size:clamp(9px,2.7vw,11px)!important;line-height:1.25!important;
+    letter-spacing:.17em!important;margin:0 0 clamp(6px,1.4vh,12px)!important;
+  }
+  .home .hv .vb-intro h1,.home .hv .vb-net h2,.home .hv .vb-out h2 {
+    font-size:clamp(23px,min(8.5vw,5.1vh),34px);line-height:1.08;
+  }
+  .home .hv .vb-sc .big p:not(.k),.home .hv .vb-out p:not(.k) {
+    margin:clamp(7px,2vh,16px) 0 0;line-height:1.44;font-size:clamp(13px,min(4.7vw,2.55vh),19px);
+  }
+  .home .hv .vb-intro .ring {
+    aspect-ratio:auto;transform:none;container-type:size;display:grid;place-items:center;
+  }
+  .home .hv .vb-intro .ring .orb.strip {
+    position:relative;inset:auto;width:min(100%,36vh,320px)!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vh,9px);
+  }
+  @supports (height:1cqh) {
+    .home .hv .vb-intro .ring .orb.strip {width:min(96%,149cqh,330px)!important}
+  }
+  .home .hv .vb-net .big {grid-row:1}
+  .home .hv .vb-net .wm {grid-row:2;width:100%;height:auto;align-self:stretch}
+  .home .hv .vb-sec {grid-template-rows:minmax(0,1fr) auto}
+  .home .hv .vb-photo {border-radius:14px}
+  .home .hv .vb-info {justify-content:center;gap:clamp(6px,1.32vh,12px)}
+  .home .hv .vb-info p.k {margin:0!important}
+  .home .hv .vb-info h2 {font-size:clamp(19px,min(6.2vw,3.7vh),26px)}
+  .home .hv .vb-flow {gap:clamp(4px,1.07vh,10px)}
+  .home .hv .vb-flow span {font-size:clamp(13px,min(4vw,2.25vh),16px);line-height:1.32}
+  .home .hv .vb-go {padding:clamp(9px,1.6vh,14px) 10px;line-height:1.25}
+  .home .hv .vb-cta {margin-top:var(--space);gap:clamp(7px,1.5vh,12px)}
+  .home .hv .vb-cta a {font-size:clamp(13px,3.9vw,15px);padding:11px 16px}
+  /* The gap above the names reserves a full touch target for ENTER and the timer. */
+  body.home>.dt-modal-bd {position:fixed;inset:0;z-index:1490;touch-action:none}
+  #membership::backdrop,body.home>.dt-modal-bd {background:#021120;backdrop-filter:none}
+  html.dt-mem-intro:not(.dt-mem-out) #membership::backdrop,
+  html.dt-mem-intro:not(.dt-mem-out) body.home>.dt-modal-bd {animation:none}
+  #membership.modal[open] {
+    z-index:1500;
+    --pad:clamp(10px,3.8vw,16px);
+    --row:clamp(6px,1.18vh,10px);
+    --logo:clamp(78px,28vw,120px);
+    position:fixed;inset:var(--safe-top) 0 var(--safe-bottom);margin:auto;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    width:min(380px,calc(100% - 24px));max-width:none;height:fit-content;
+    max-height:calc(var(--screen) - var(--safe-top) - var(--safe-bottom) - 16px);
+    padding:8px var(--pad) var(--pad);overflow:hidden;
+  }
+  #membership .mem-cd {position:static;grid-area:1/2;gap:6px}
+  #membership .mem-enter {height:42px;padding-inline:5px}
+  #membership .eyebrow {grid-area:1/1;margin:0;font-size:clamp(9px,2.75vw,11px);line-height:1.35;letter-spacing:.2em}
+  #membership h2 {
+    grid-area:2/1/3/-1;padding:0;margin:2px 0 clamp(8px,1.6vh,14px);
+    font-size:clamp(18px,5.65vw,22px);line-height:1.15;
+  }
+  #membership .members {grid-area:3/1/4/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(5px,1vh,8px)}
+  #membership .members .member-row,#membership .members .member-row:last-child {
+    grid-template-columns:var(--logo) minmax(0,1fr);
+    padding:var(--row) clamp(6px,2.2vw,10px);margin:0;gap:clamp(8px,3vw,14px);
+  }
+  #membership .member-logo {width:100%;height:clamp(38px,7.8vh,50px);padding:5px 7px}
+  #membership .members .member-row>span:last-child {font-size:clamp(12px,3.75vw,15px);line-height:1.3}
+}
+/* Compact phones and short browser viewports. */
+@media (max-width:700px) and (max-height:550px) {
+  body.home {--bar:50px;--space:7px;--chapter:30px;--foot:34px}
+  #membership.modal[open] {--pad:9px;--row:4px;--logo:min(26vw,98px);padding-top:3px}
+  #membership h2 {margin:0 0 6px;font-size:18px}
+  #membership .members {gap:4px}
+  #membership .member-logo {height:36px;padding:4px 6px}
+  #membership .members .member-row>span:last-child {font-size:12px;line-height:1.19}
+  .home .hv .vb-info {gap:5px}
+  .home .hv .vb-info h2 {font-size:19px}
+  .home .hv .vb-flow {gap:3px}
+  .home .hv .vb-sc p.k {font-size:9px!important;letter-spacing:.12em!important}
+  .home .hv .vb-cta a {padding:9px 12px}
+}
+@media (max-width:700px) and (min-width:460px) and (max-height:550px) {
+  .home .hv .vb-intro,.home .hv .vb-net,.home .hv .vb-sec {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+    gap:clamp(10px,3vw,20px);
+  }
+  .home .hv .vb-sec {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .home .hv .vb-net .wm {grid-row:1;grid-column:2}
+  .home .hv .vb-sc .big {align-self:center}
+  .home .hv .vb-cta {flex-direction:row}
+  #membership.modal[open] {width:min(600px,calc(100% - 24px));--logo:clamp(63px,14vw,94px)}
+  #membership .members {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #membership .members .member-row,#membership .members .member-row:last-child {padding:7px 6px;gap:7px}
+  #membership .member-logo {height:clamp(35px,12vh,50px)}
+  #membership .members .member-row>span:last-child {font-size:clamp(11px,2.15vw,14px)}
+}
+@media (max-width:700px) and (max-height:375px) {
+  .home .hv .vb-info {gap:3px}
+  .home .hv .vb-info h2 {font-size:17px}
+  .home .hv .vb-flow span {font-size:12px;line-height:1.2}
+  .home .hv .vb-go {padding:7px 10px;font-size:12px}
+  .home .hv .vb-out h2 {font-size:21px}
+  .home .hv .vb-cta {flex-direction:row}
+  .home .hv .vb-cta a {padding:8px;font-size:12px}
+}
+/* Landscape with browser controls taking part of the available height. */
+@media (min-width:460px) and (max-width:700px) and (max-height:300px) {
+  body.home {--bar:42px;--chapter:25px;--foot:30px;--space:5px;--gutter:12px}
+  html body.home>header .menu-toggle {height:40px!important}
+  body.home>footer .footer-sitemap-link {min-height:28px}
+  .home .hv .vb-sc .big p:not(.k),.home .hv .vb-out p:not(.k) {margin-top:5px;font-size:12px;line-height:1.25}
+  .home .hv .vb-sc p.k {margin-bottom:3px!important}
+  .home .hv .vb-intro h1,.home .hv .vb-net h2 {font-size:20px}
+  .home .hv .vb-info p.k {margin-bottom:0!important}
+  .home .hv .vb-info h2 {font-size:16px}
+  .home .hv .vb-go {padding-block:6px}
+}

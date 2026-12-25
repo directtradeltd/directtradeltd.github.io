@@ -6,6 +6,12 @@ var DT_PORTS=[['TRMER MERSIN',"36°43'N 34°38'E"],['TRIZM IZMIR',"38°25'N 27°
 (function(){
   var hv=document.querySelector('.hv');if(!hv)return;
   var root=hv.querySelector('.vb'),vid=hv.querySelector('.hv-video'),MOB=matchMedia('(max-width: 700px)'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Keep the three original opening films, including their posters, off mobile networks.
+  var films=hv.querySelector('#desktop-intros');
+  if(films){
+    if(MOB.matches)films.remove();
+    else films.replaceWith(films.content);
+  }
   var HOLD=5000;
   var S=[].slice.call(root.querySelectorAll('.vb-sc')),T=[],a=0;[5,5,5,5,5,5,5,5,5,10,5].forEach(function(d){T.push([a,d]);a+=d});
   /* v364 — opening screen sector photos; v399: flat film strip instead of the 3D orbit (desktop); click opens that sector's window */
@@ -90,13 +96,22 @@ var DT_PORTS=[['TRMER MERSIN',"36°43'N 34°38'E"],['TRIZM IZMIR',"38°25'N 27°
     run(function(c){return c.ch});
     return {out:function(){run(function(){return ' '});setTimeout(function(){board.classList.add('sf-gone')},900)}}}
   function boot(wait){if(RM){t=5.5;render()}else startA(wait)}
-  /* v403 - phone-call opening film: first home visit of the session only, no skipping; then a slow cross-fade
-     into the first intro (desktop) or the second intro (mobile, as before). Skipped for reduced motion. */
+  /* Opening films run once per desktop session. Small screens start on the presentation. */
   /* v514: mouse pointer hidden while the phone-call and port films play; back when the port film hands over to the home page */
   var HC=document.documentElement,cOff=function(){HC.classList.add('dt-nocursor')},cOn=function(){HC.classList.remove('dt-nocursor')};
   var pre=hv.querySelector('.hv-pre'),pv=pre&&pre.querySelector('video'),seen=false;
   try{seen=sessionStorage.getItem('dt-phone-intro')==='seen'}catch(e){}
-  if(pre&&pv&&!seen&&!RM){
+  function enterMobile(){
+    // Show the first presentation frame during the fade. Start its clock only on close.
+    var membership=document.getElementById('membership');
+    var startMobile=function(){if(RM)boot(0);else startB()};
+    if(membership&&membership.open)membership.addEventListener('close',startMobile,{once:true});
+    else startMobile();
+  }
+  if(MOB.matches){
+    enterMobile();
+  }else if(pre&&pv&&!seen&&!RM){
+    var cancelled=false;
     try{sessionStorage.setItem('dt-phone-intro','seen')}catch(e){}
     pre.hidden=false;var done=false,started=false;
     /* v403: if the Corporate Memberships window opens on this first visit, the film starts after it is closed */
@@ -107,22 +122,22 @@ var DT_PORTS=[['TRMER MERSIN',"36°43'N 34°38'E"],['TRIZM IZMIR',"38°25'N 27°
       setTimeout(function(){pre.hidden=true;try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}},2700)};
     pv.addEventListener('timeupdate',function(){if(pv.duration&&pv.currentTime>pv.duration-(portOn?3:2.4))next()});
     pv.addEventListener('ended',next);pv.addEventListener('error',next);
-    pv.addEventListener('playing',function(){if(!started){started=true;cOff();requestAnimationFrame(function(){pre.classList.add('on')})}});
+    pv.addEventListener('playing',function(){if(!started&&!cancelled){started=true;cOff();requestAnimationFrame(function(){pre.classList.add('on')})}});
     var mp4=pv.canPlayType('video/mp4; codecs="avc1.640028"')!=='';
-    pv.src=mp4?(MOB.matches?pv.dataset.srcM:pv.dataset.src):(MOB.matches?pv.dataset.webmM:pv.dataset.webm);
+    pv.src=mp4?pv.dataset.src:pv.dataset.webm;
     /* v428 - Ambarli port film (desktop only) after the phone-call film: fades in over its last 3 s;
        "DIRECT TRADE LTD." flips in like a departure board at 5 s (bottom left) and flips out in the last 7 s;
        the film starts underneath during the last 3 s while the port layer turns transparent. */
     var port=hv.querySelector('.hv-port'),pov=port&&port.querySelector('video'),board=port&&port.querySelector('.sf-board');
     if(port&&pov&&!MOB.matches){portOn=true;
-      var portSrc=function(){if(!pov.getAttribute('src')){pov.preload='auto';pov.src=mp4?pov.dataset.src:pov.dataset.webm}};
+      var portSrc=function(){if(!cancelled&&!pov.getAttribute('src')){pov.preload='auto';pov.src=mp4?pov.dataset.src:pov.dataset.webm}};
       pv.addEventListener('playing',portSrc,{once:true});
       portStart=function(){var ok=false,handed=false,flap=null,b1=false,b2=false;portSrc();port.hidden=false;
         var hidePre=function(){pre.hidden=true;try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}};
-        var skip=function(){if(ok)return;ok=true;port.hidden=true;pre.classList.add('out');boot();cOn();setTimeout(hidePre,2700)};
-        var hand=function(){if(handed)return;handed=true;port.classList.add('out');cOn();boot(2500);
+        var skip=function(){if(cancelled||ok)return;ok=true;port.hidden=true;pre.classList.add('out');boot();cOn();setTimeout(hidePre,2700)};
+        var hand=function(){if(cancelled||handed)return;handed=true;port.classList.add('out');cOn();boot(2500);
           setTimeout(function(){port.hidden=true;try{pov.pause();pov.removeAttribute('src');pov.load()}catch(e){}},3300)};
-        pov.addEventListener('playing',function(){if(ok)return;ok=true;requestAnimationFrame(function(){port.classList.add('on')});setTimeout(hidePre,3300);prepA()},{once:true});
+        pov.addEventListener('playing',function(){if(cancelled||ok)return;ok=true;requestAnimationFrame(function(){port.classList.add('on')});setTimeout(hidePre,3300);prepA()},{once:true});
         pov.addEventListener('timeupdate',function(){var d=pov.duration,c=pov.currentTime;if(!d||!ok)return;
           if(!b1&&board&&c>=5){b1=true;flap=(function(P){return dtFlap(board,[{t:'DIRECT TRADE LTD. HQ',cls:'sf-hq'},{t:P[0],cls:'sf-port',lab:'PORT'},{t:P[1],cls:'sf-pos',lab:'POS'}])})(DT_PORTS[Math.floor(Math.random()*DT_PORTS.length)])}
           if(!b2&&flap&&c>=d-7){b2=true;flap.out()}
@@ -142,7 +157,7 @@ var DT_PORTS=[['TRMER MERSIN',"36°43'N 34°38'E"],['TRIZM IZMIR',"38°25'N 27°
         ice.hidden=false;cOff();var handed=false,ist=false,XF=3.4,LEAD=.8;
         pv.preload='auto';try{pv.load()}catch(e){}
         var fade=function(){ice.classList.add('out');setTimeout(function(){ice.hidden=true;try{iv.pause();iv.removeAttribute('src');iv.load()}catch(e){}},XF*1000+300)};
-        var hand=function(now){if(handed)return;handed=true;phone();if(now)fade();else setTimeout(fade,LEAD*1000)};
+        var hand=function(now){if(cancelled||handed)return;handed=true;phone();if(now)fade();else setTimeout(fade,LEAD*1000)};
         iv.addEventListener('timeupdate',function(){if(iv.duration&&iv.currentTime>iv.duration-XF-LEAD)hand()});
         iv.addEventListener('ended',function(){hand(true)});iv.addEventListener('error',function(){hand(true)});
         iv.addEventListener('playing',function(){if(ist)return;ist=true;
@@ -151,6 +166,23 @@ var DT_PORTS=[['TRMER MERSIN',"36°43'N 34°38'E"],['TRIZM IZMIR',"38°25'N 27°
         var pr=iv.play();if(pr&&pr.catch)pr.catch(function(){hand(true)});
         setTimeout(function(){if(!ist)hand(true)},6000)};   /* never leave the visitor waiting */
     }else if(ice)ice.hidden=true;
+    // A device can rotate into the mobile layout while a desktop film is still playing.
+    function leaveFilms(){
+      if(!MOB.matches)return;
+      MOB.removeEventListener('change',leaveFilms);
+      if([ice,pre,port].every(function(layer){return !layer||layer.hidden}))return;
+      cancelled=done=true;
+      if(dlg)dlg.removeEventListener('close',go);
+      [ice,pre,port].forEach(function(layer){
+        if(!layer)return;
+        layer.hidden=true;
+        var movie=layer.querySelector('video');
+        if(movie){movie.pause();movie.removeAttribute('src');movie.load()}
+      });
+      cOn();
+      enterMobile();
+    }
+    MOB.addEventListener('change',leaveFilms);
     if(dlg&&!memSeen)dlg.addEventListener('close',go,{once:true});else go();
   }else{if(pre)pre.hidden=true;var po=hv.querySelector('.hv-port');if(po)po.hidden=true;boot(0)}   /* v428: repeat visit - film starts at once (no cover still) */
 
